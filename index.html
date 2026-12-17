@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Womenspace Foundation — Empower · Educate · Advocate</title>
+  <meta name="description" content="Womenspace Foundation empowers 5 000+ women and girls annually in KwaZulu-Natal and the Eastern Cape through Legal Education, Tech and Economic Development.">
+  <meta property="og:title" content="Womenspace Foundation">
+  <meta property="og:description" content="Empowering 5 000+ women and girls annually through Legal Education, Tech and Economic Development. Gqeberha &amp; KwaZulu-Natal, South Africa.">
+  <meta property="og:image" content="https://purshiville.github.io/womenspace-foundation/WhatsApp%20Image%202026-11-10%20at%2017.09.12.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://purshiville.github.io/womenspace-foundation/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-11-10 at 19.45.47.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -551,7 +558,7 @@
       <div class="section-label">In Action</div>
       <h2>Our <span class="purple">Gallery</span></h2>
       <div class="section-divider"></div>
-      <p class="section-lead">Moments from our programmes, campaigns and community engagements across Gqeberha and beyond.</p>
+      <p class="section-lead">Moments from our programmes, campaigns and community engagements across Gqeberha, KwaZulu-Natal and beyond.</p>
     </div>
   </div>
   <div class="gallery-grid">
@@ -662,7 +669,7 @@
       <h3>We'd love to hear from you</h3>
       <div class="contact-item">
         <div class="ci-icon">📞</div>
-        <div class="ci-text"><strong>Phone</strong>067 271 5591 — Wendy Dlezi</div>
+        <div class="ci-text"><strong>Phone</strong><a href="tel:+27672715591" style="color:inherit;text-decoration:none;">067 271 5591</a> — Wendy Dlezi</div>
       </div>
       <div class="contact-item">
         <div class="ci-icon">📍</div>
@@ -674,7 +681,7 @@
       </div>
       <div class="contact-item">
         <div class="ci-icon">✉️</div>
-        <div class="ci-text"><strong>Email</strong>info@womenspacesa.co.za</div>
+        <div class="ci-text"><strong>Email</strong><a href="mailto:info@womenspacesa.co.za" style="color:inherit;">info@womenspacesa.co.za</a></div>
       </div>
       <div class="contact-item">
         <div class="ci-icon">📱</div>
@@ -696,15 +703,16 @@
     </div>
     <div class="contact-form">
       <h3>Send a Message</h3>
-      <form id="contactForm" onsubmit="submitForm(event)">
+      <!-- Formspree: sign up at formspree.io, create a form for info@womenspacesa.co.za, then replace YOUR_FORM_ID below -->
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="submitForm(event)">
         <div class="form-row">
-          <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" required></div>
-          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name" required></div>
+          <div class="form-group"><label>First Name</label><input type="text" name="firstName" placeholder="Your first name" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" name="lastName" placeholder="Your last name" required></div>
         </div>
-        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="you@example.com" required></div>
         <div class="form-group">
           <label>I'm interested in</label>
-          <select>
+          <select name="interest">
             <option value="">Select an option</option>
             <option>Volunteering</option>
             <option>Donating</option>
@@ -714,9 +722,10 @@
             <option>General Enquiry</option>
           </select>
         </div>
-        <div class="form-group"><label>Message</label><textarea placeholder="Tell us how you'd like to get involved…"></textarea></div>
+        <div class="form-group"><label>Message</label><textarea name="message" placeholder="Tell us how you'd like to get involved…"></textarea></div>
         <button type="submit" class="btn-submit">Send Message</button>
         <div id="formSuccess">✅ Thank you! We'll be in touch soon.</div>
+        <div id="formError" style="display:none;text-align:center;padding:14px;color:#c0392b;font-weight:600;"></div>
       </form>
     </div>
   </div>
@@ -797,18 +806,37 @@
     navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--purple)':'';});
   });
 
-  // Contact form — saves to localStorage
-  function submitForm(e){
+  // Contact form — submits to Formspree (replace YOUR_FORM_ID in the form action to activate)
+  async function submitForm(e){
     e.preventDefault();
-    const inputs=document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
-    const entry={date:new Date().toISOString(),firstName:inputs[0].value,lastName:inputs[1].value,email:inputs[2].value,interest:inputs[3].value,message:inputs[4].value};
-    const all=JSON.parse(localStorage.getItem('ws_enquiries')||'[]');
-    all.push(entry);
-    localStorage.setItem('ws_enquiries',JSON.stringify(all));
-    document.getElementById('contactForm').reset();
-    const s=document.getElementById('formSuccess');
-    s.style.display='block';
-    setTimeout(()=>s.style.display='none',5000);
+    const form=document.getElementById('contactForm');
+    const btn=form.querySelector('.btn-submit');
+    const success=document.getElementById('formSuccess');
+    const error=document.getElementById('formError');
+    const data=new FormData(form);
+
+    btn.textContent='Sending…';
+    btn.disabled=true;
+    success.style.display='none';
+    error.style.display='none';
+
+    try{
+      const res=await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+      if(res.ok){
+        form.reset();
+        success.style.display='block';
+        setTimeout(()=>success.style.display='none',6000);
+      } else {
+        error.textContent='Something went wrong. Please email us directly at info@womenspacesa.co.za';
+        error.style.display='block';
+      }
+    } catch(err){
+      error.textContent='Could not send your message. Please email info@womenspacesa.co.za directly.';
+      error.style.display='block';
+    }
+
+    btn.textContent='Send Message';
+    btn.disabled=false;
   }
 </script>
 </body>
