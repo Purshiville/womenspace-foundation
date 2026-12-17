@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Womenspace Foundation — Empower · Educate · Advocate</title>
+  <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-11-10 at 19.45.47.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple:    #5B2082;
+      --purple-mid:#7B3FA8;
+      --lavender:  #C4A8D8;
+      --lav-light: #F4EDF9;
+      --lav-pale:  #FAF6FD;
+      --white:     #FFFFFF;
+      --grey-dark: #374151;
+      --grey-mid:  #6B7280;
+      --grey-light:#E5E7EB;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; color:var(--grey-dark); background:var(--white); line-height:1.7; }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      background:rgba(255,255,255,0.97); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--grey-light);
+      padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:72px;
+    }
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-logo img { height:52px; width:52px; object-fit:cover; object-position:0% center; border-radius:50%; flex-shrink:0; }
+    .nav-logo-fallback { width:52px; height:52px; border-radius:50%; background:var(--lav-light); display:none; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--purple); flex-shrink:0; }
+    .nav-logo-text .name { font-family:'Playfair Display',serif; font-weight:700; font-size:15px; color:var(--purple); display:block; }
+    .nav-logo-text .tag  { font-size:10px; color:var(--grey-mid); font-style:italic; display:block; }
+    .nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:13.5px; font-weight:500; color:var(--grey-dark); transition:color .2s; }
+    .nav-links a:hover { color:var(--purple); }
+    .nav-cta { background:var(--purple)!important; color:white!important; padding:9px 22px!important; border-radius:25px!important; font-weight:600!important; }
+    .nav-cta:hover { background:var(--purple-mid)!important; }
+    /* Hamburger */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; border:none; background:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--grey-dark); border-radius:2px; transition:all .3s; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:72px; left:0; right:0; background:white; border-bottom:1px solid var(--grey-light); padding:16px 5% 24px; z-index:998; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+    .mobile-menu.open { display:block; }
+    .mobile-menu a { display:block; padding:13px 0; font-size:15px; font-weight:500; color:var(--grey-dark); text-decoration:none; border-bottom:1px solid var(--grey-light); transition:color .2s; }
+    .mobile-menu a:last-child { border-bottom:none; color:var(--purple); font-weight:700; }
+    .mobile-menu a:hover { color:var(--purple); }
+
+    /* ── HERO ── */
+    #home {
+      min-height:100vh; padding:72px 5% 0;
+      background:linear-gradient(135deg, var(--purple) 0%, #7B3FA8 55%, #9B59C4 100%);
+      display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px;
+      position:relative; overflow:hidden;
+    }
+    #home::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3C/g%3E%3C/svg%3E"); pointer-events:none; }
+    .hero-left { position:relative; padding:60px 0; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); border-radius:30px; padding:7px 18px; margin-bottom:22px; }
+    .hero-eyebrow span { font-size:11px; font-weight:600; color:white; letter-spacing:2px; text-transform:uppercase; }
+    #home h1 { font-family:'Playfair Display',serif; font-size:clamp(34px,4.5vw,54px); font-weight:700; color:white; line-height:1.15; margin-bottom:16px; }
+    #home .sub { font-size:16px; color:rgba(255,255,255,0.8); margin-bottom:28px; font-style:italic; }
+    .motto { display:inline-flex; align-items:center; gap:12px; border-top:1px solid rgba(255,255,255,0.3); padding-top:20px; margin-bottom:32px; }
+    .motto span { font-size:13px; font-weight:700; color:white; letter-spacing:1.5px; text-transform:uppercase; }
+    .motto .dot { color:rgba(255,255,255,0.4); font-size:16px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-white { background:white; color:var(--purple); padding:13px 30px; border-radius:30px; font-size:14px; font-weight:700; text-decoration:none; transition:transform .2s, box-shadow .2s; box-shadow:0 4px 20px rgba(0,0,0,0.2); }
+    .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.25); }
+    .btn-ghost { border:2px solid rgba(255,255,255,0.65); color:white; padding:13px 30px; border-radius:30px; font-size:14px; font-weight:600; text-decoration:none; transition:background .2s; }
+    .btn-ghost:hover { background:rgba(255,255,255,0.15); }
+    .hero-right { position:relative; display:flex; align-items:flex-end; justify-content:center; padding:48px 0 0; }
+    .hero-img-wrap { position:relative; width:100%; max-width:480px; }
+    .hero-img-wrap img { width:100%; height:520px; object-fit:cover; object-position:top center; border-radius:24px 24px 0 0; box-shadow:0 20px 60px rgba(0,0,0,0.3); display:block; }
+    .hero-logo-badge { position:absolute; bottom:-1px; left:50%; transform:translateX(-50%); background:white; border-radius:16px 16px 0 0; padding:14px 24px; display:flex; align-items:center; gap:10px; box-shadow:0 -4px 20px rgba(0,0,0,0.1); white-space:nowrap; }
+    .hero-logo-badge img { height:40px; width:40px; object-fit:cover; object-position:0% center; border-radius:50%; }
+    .hero-logo-badge-text .n { font-family:'Playfair Display',serif; font-weight:700; font-size:13px; color:var(--purple); display:block; }
+    .hero-logo-badge-text .t { font-size:10px; color:var(--grey-mid); font-style:italic; display:block; }
+
+    /* ── STATS BAR ── */
+    #stats { background:var(--purple); padding:40px 5%; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); max-width:1100px; margin:0 auto; }
+    .stat-item { text-align:center; padding:0 20px; border-right:1px solid rgba(255,255,255,0.2); }
+    .stat-item:last-child { border-right:none; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:clamp(30px,3.5vw,44px); font-weight:700; color:white; line-height:1; margin-bottom:6px; }
+    .stat-label { font-size:12px; color:rgba(255,255,255,0.7); letter-spacing:0.5px; line-height:1.4; }
+
+    /* ── SECTION BASE ── */
+    section { padding:80px 5%; }
+    .section-label { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--purple); margin-bottom:10px; }
+    h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,4vw,38px); font-weight:700; color:var(--grey-dark); line-height:1.2; margin-bottom:12px; }
+    h2 .purple { color:var(--purple); }
+    .section-divider { width:48px; height:3px; background:var(--lavender); border-radius:2px; margin:14px 0 32px; }
+    .section-lead { font-size:16px; color:var(--grey-mid); line-height:1.8; }
+    .centered { text-align:center; }
+    .centered .section-divider { margin-left:auto; margin-right:auto; }
+    .centered .section-lead { max-width:580px; margin-left:auto; margin-right:auto; }
+
+    /* ── ABOUT ── */
+    #about { background:var(--white); }
+    .about-wrap { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1100px; margin:0 auto; }
+    .about-image-col { position:relative; }
+    .about-main-img { width:100%; height:460px; object-fit:cover; object-position:top center; border-radius:20px; box-shadow:0 12px 50px rgba(91,32,130,0.15); display:block; }
+    .about-accent { position:absolute; bottom:-20px; right:-20px; width:160px; height:160px; border-radius:16px; overflow:hidden; border:4px solid white; box-shadow:0 8px 30px rgba(0,0,0,0.15); }
+    .about-accent img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .about-cards { display:flex; flex-direction:column; gap:20px; margin-top:28px; }
+    .about-card { background:var(--lav-pale); border-radius:16px; padding:28px; border:1px solid var(--grey-light); position:relative; overflow:hidden; }
+    .about-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--purple),var(--lavender)); }
+    .about-card .ic { font-size:22px; margin-bottom:10px; display:block; }
+    .about-card h3 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--purple); margin-bottom:8px; }
+    .about-card p { font-size:14px; color:var(--grey-dark); line-height:1.8; }
+
+    /* ── VALUES ── */
+    #values { background:var(--lav-pale); }
+    .values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:1100px; margin:0 auto; }
+    .value-card { background:white; border-radius:16px; padding:30px 24px; text-align:center; border:1px solid var(--grey-light); transition:transform .2s, box-shadow .2s; }
+    .value-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(91,32,130,0.1); }
+    .value-card .num { width:40px; height:40px; border-radius:50%; background:var(--purple); color:white; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+    .value-card h4 { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--purple); margin-bottom:10px; }
+    .value-card p { font-size:13px; color:var(--grey-mid); line-height:1.7; }
+
+    /* ── PROGRAMS ── */
+    #programs { background:var(--white); }
+    .pillar { max-width:1100px; margin:0 auto 70px; }
+    .pillar:last-child { margin-bottom:0; }
+    .pillar-header { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+    .pillar-num { width:52px; height:52px; border-radius:50%; background:var(--purple); color:white; font-family:'Playfair Display',serif; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .pillar-title .label { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--grey-mid); }
+    .pillar-title h3 { font-family:'Playfair Display',serif; font-size:clamp(22px,3vw,30px); font-weight:700; color:var(--purple); margin:4px 0 0; }
+    .pillar-desc { font-size:15px; color:var(--grey-mid); margin-bottom:28px; padding-left:68px; }
+    .programs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+    .program-card { border-radius:16px; overflow:hidden; border:1px solid var(--grey-light); background:white; transition:transform .2s, box-shadow .2s; }
+    .program-card:hover { transform:translateY(-5px); box-shadow:0 16px 50px rgba(91,32,130,0.12); }
+    .program-photo { height:220px; overflow:hidden; position:relative; background:var(--lav-light); }
+    .program-photo img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .4s; display:block; }
+    .program-card:hover .program-photo img { transform:scale(1.05); }
+    .program-body { padding:20px 22px 24px; }
+    .ptag { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--lavender); margin-bottom:6px; }
+    .program-body h4 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--grey-dark); margin-bottom:10px; }
+    .program-desc { font-size:13.5px; color:var(--grey-mid); line-height:1.8; }
+    .program-desc p { margin-bottom:10px; }
+    .program-desc p:last-child { margin-bottom:0; }
+    .law-block { background:var(--lav-light); border-left:3px solid var(--lavender); border-radius:0 8px 8px 0; padding:12px 14px; margin-top:12px; font-size:12.5px; color:var(--grey-dark); line-height:1.8; }
+    .law-block .law-title { font-weight:700; color:var(--purple); display:block; margin-bottom:8px; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
+    .read-more-btn { display:inline-flex; align-items:center; gap:6px; background:none; border:1px solid var(--lavender); border-radius:20px; padding:6px 14px; font-size:12px; font-weight:600; color:var(--purple); cursor:pointer; margin-top:10px; transition:background .2s; font-family:'Inter',sans-serif; }
+    .read-more-btn:hover { background:var(--lav-light); }
+    .collapsible { display:none; margin-top:12px; }
+    .collapsible.open { display:block; }
+    .pillar-divider { border:none; height:1px; background:linear-gradient(90deg,var(--lavender),transparent); margin:0 auto; max-width:1100px; }
+
+    /* ── GALLERY ── */
+    #gallery { background:var(--lav-pale); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:1100px; margin:0 auto; }
+    .gallery-item { border-radius:14px; overflow:hidden; aspect-ratio:4/3; cursor:pointer; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .4s; display:block; }
+    .gallery-item:hover img { transform:scale(1.06); }
+
+    /* ── GET INVOLVED ── */
+    #getinvolved { padding:0; position:relative; overflow:hidden; }
+    .getinvolved-bg {
+      position:relative; min-height:520px;
+      background:linear-gradient(rgba(91,32,130,0.88), rgba(91,32,130,0.88)),
+                 url("WhatsApp Image 2026-11-10 at 17.08.54.jpeg") center/cover no-repeat;
+      display:flex; align-items:center; padding:80px 5%;
+    }
+    .getinvolved-inner { max-width:1100px; margin:0 auto; width:100%; }
+    .getinvolved-inner .centered .section-label { color:var(--lavender); }
+    .getinvolved-inner h2 { color:white; }
+    .getinvolved-inner h2 .purple { color:var(--lavender); }
+    .getinvolved-inner .section-lead { color:rgba(255,255,255,0.75); }
+    .getinvolved-inner .section-divider { background:var(--lavender); }
+    .involve-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
+    .involve-card { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); border-radius:16px; padding:32px 26px; text-align:center; backdrop-filter:blur(6px); transition:background .2s; display:flex; flex-direction:column; }
+    .involve-card:hover { background:rgba(255,255,255,0.18); }
+    .involve-card .ic-icon { font-size:36px; margin-bottom:14px; display:block; }
+    .involve-card h4 { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:white; margin-bottom:10px; }
+    .involve-card p { font-size:13.5px; color:rgba(255,255,255,0.75); line-height:1.7; flex:1; }
+    .involve-cta { display:inline-block; margin-top:20px; background:white; color:var(--purple); padding:10px 22px; border-radius:25px; font-size:13px; font-weight:700; text-decoration:none; transition:transform .2s; }
+    .involve-cta:hover { transform:translateY(-2px); }
+
+    /* ── PARTNERS ── */
+    #partners { background:var(--white); }
+    .partners-row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:24px; max-width:900px; margin:0 auto; }
+    .partner-card { background:var(--lav-pale); border:1px solid var(--grey-light); border-radius:16px; padding:22px 36px; display:flex; align-items:center; justify-content:center; min-width:160px; transition:box-shadow .2s; }
+    .partner-card:hover { box-shadow:0 8px 30px rgba(91,32,130,0.1); }
+    .partner-card span { font-size:16px; font-weight:700; color:var(--purple); letter-spacing:1px; }
+    .partner-become { text-align:center; margin-top:36px; }
+    .partner-become p { font-size:14px; color:var(--grey-mid); margin-bottom:16px; }
+    .btn-purple { display:inline-block; background:var(--purple); color:white; padding:12px 28px; border-radius:30px; font-size:14px; font-weight:700; text-decoration:none; transition:background .2s; }
+    .btn-purple:hover { background:var(--purple-mid); }
+
+    /* ── TEAM ── */
+    #team { background:var(--lav-pale); }
+    .team-grid { display:grid; grid-template-columns:1fr; gap:24px; max-width:360px; margin:0 auto; }
+    .team-card { background:white; border-radius:16px; overflow:hidden; text-align:center; border:1px solid var(--grey-light); transition:transform .2s, box-shadow .2s; }
+    .team-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(91,32,130,0.1); }
+    .team-avatar { height:320px; background:var(--lav-light); display:flex; align-items:center; justify-content:center; font-size:52px; overflow:hidden; }
+    .team-avatar img { width:100%; height:100%; object-fit:cover; object-position:top center; filter:none !important; }
+    .team-body { padding:20px 18px 24px; }
+    .team-body h4 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--grey-dark); margin-bottom:4px; }
+    .team-role { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--purple); display:block; margin-bottom:10px; }
+    .team-body p { font-size:13px; color:var(--grey-mid); line-height:1.7; }
+
+    /* ── CONTACT ── */
+    #contact { background:var(--white); }
+    .contact-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+    .contact-info h3 { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--purple); margin-bottom:24px; }
+    .contact-item { display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+    .ci-icon { width:40px; height:40px; border-radius:10px; background:var(--lav-light); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .ci-text { font-size:14px; color:var(--grey-dark); }
+    .ci-text strong { display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--grey-mid); font-weight:600; margin-bottom:2px; }
+    .social-row { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+    .social-btn { display:flex; align-items:center; gap:8px; background:var(--lav-light); border-radius:25px; padding:9px 18px; text-decoration:none; font-size:13px; font-weight:600; color:var(--purple); transition:background .2s, color .2s; }
+    .social-btn:hover { background:var(--purple); color:white; }
+    .contact-form { background:var(--lav-pale); border-radius:20px; padding:36px; border:1px solid var(--grey-light); }
+    .contact-form h3 { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--purple); margin-bottom:22px; }
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-size:12px; font-weight:600; color:var(--grey-mid); letter-spacing:0.5px; margin-bottom:6px; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:11px 14px; font-size:14px; border:1px solid var(--grey-light); border-radius:10px; background:white; color:var(--grey-dark); font-family:'Inter',sans-serif; outline:none; transition:border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--lavender); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .btn-submit { width:100%; padding:14px; background:var(--purple); color:white; border:none; border-radius:30px; font-size:15px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; transition:background .2s; }
+    .btn-submit:hover { background:var(--purple-mid); }
+    #formSuccess { display:none; text-align:center; padding:20px; color:var(--purple); font-weight:600; }
+
+    /* ── FOOTER ── */
+    footer { background:var(--purple); padding:50px 5% 28px; color:rgba(255,255,255,0.8); }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; max-width:1100px; margin:0 auto 40px; }
+    .footer-brand .logo-text { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:white; margin-bottom:4px; }
+    .footer-brand .logo-tag { font-size:12px; font-style:italic; color:rgba(255,255,255,0.6); margin-bottom:14px; }
+    .footer-brand p { font-size:13px; line-height:1.8; max-width:280px; }
+    .footer-motto { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+    .footer-motto span { background:rgba(255,255,255,0.15); border-radius:20px; padding:4px 14px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+    .footer-col h5 { font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; color:white; margin-bottom:16px; }
+    .footer-col a { display:block; font-size:13px; color:rgba(255,255,255,0.7); text-decoration:none; margin-bottom:10px; transition:color .2s; }
+    .footer-col a:hover { color:white; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.15); padding-top:22px; max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:rgba(255,255,255,0.5); flex-wrap:wrap; gap:10px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      #home { grid-template-columns:1fr; padding-top:120px; padding-bottom:60px; }
+      .hero-right { display:none; }
+      .hero-left { padding:0; text-align:center; }
+      .hero-btns { justify-content:center; }
+      .motto { justify-content:center; }
+      .about-wrap { grid-template-columns:1fr; }
+      .about-image-col { display:none; }
+      .values-grid { grid-template-columns:1fr 1fr; }
+      .involve-grid { grid-template-columns:1fr; }
+      .contact-wrap { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .team-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:640px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .stats-grid { grid-template-columns:1fr 1fr; gap:24px; }
+      .stat-item { border-right:none; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:20px; }
+      .stat-item:nth-child(odd) { border-right:1px solid rgba(255,255,255,0.2); }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom:none; }
+      .values-grid { grid-template-columns:1fr; }
+      .programs-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr; }
+      .footer-bottom { justify-content:center; text-align:center; }
+      .team-grid { grid-template-columns:1fr; max-width:360px; }
+    }
+    /* ── BLACK & WHITE IMAGES (summit photos keep colour) ── */
+    .about-main-img,
+    .about-accent img,
+    .hero-img-wrap img,
+    .program-photo img,
+    .gallery-item img,
+    .team-avatar img {
+      filter: grayscale(100%);
+      transition: filter .3s;
+    }
+    .program-photo.summit img,
+    .gallery-item.summit img {
+      filter: none;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float { position:fixed; bottom:28px; right:28px; z-index:1000; width:58px; height:58px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 24px rgba(37,211,102,0.45); text-decoration:none; transition:transform .2s, box-shadow .2s; }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 8px 36px rgba(37,211,102,0.55); }
+    .wa-float svg { width:30px; height:30px; fill:white; }
+    .wa-tooltip { position:absolute; right:68px; background:rgba(0,0,0,0.75); color:white; font-size:12px; font-weight:600; white-space:nowrap; padding:6px 12px; border-radius:20px; opacity:0; pointer-events:none; transition:opacity .2s; font-family:'Inter',sans-serif; }
+    .wa-float:hover .wa-tooltip { opacity:1; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <img src="WhatsApp Image 2026-11-10 at 19.45.47.jpeg" alt="Womenspace"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="nav-logo-fallback">W</div>
+    <div class="nav-logo-text">
+      <span class="name">Womenspace Foundation</span>
+      <span class="tag">Advocating for Women's Socioeconomic Rights</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#values">Our Values</a></li>
+    <li><a href="#programs">Our Work</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About Us</a>
+  <a href="#values" onclick="closeMenu()">Our Values</a>
+  <a href="#programs" onclick="closeMenu()">Our Work</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#team" onclick="closeMenu()">Our Team</a>
+  <a href="#contact" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span>Gqeberha &amp; KwaZulu-Natal, South Africa</span></div>
+    <h1>Womenspace<br>Foundation</h1>
+    <p class="sub">Advocating for Women's Socioeconomic Rights</p>
+    <div class="motto">
+      <span>Empower</span><span class="dot">•</span>
+      <span>Educate</span><span class="dot">•</span>
+      <span>Advocate</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#programs" class="btn-white">Our Programmes</a>
+      <a href="#getinvolved" class="btn-ghost">Get Involved</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="WhatsApp Image 2026-11-10 at 17.08.54.jpeg" alt="Women empowerment">
+      <div class="hero-logo-badge">
+        <img src="WhatsApp Image 2026-11-10 at 19.45.47.jpeg" alt="Logo" onerror="this.style.display='none'">
+        <div class="hero-logo-badge-text">
+          <span class="n">Womenspace SA</span>
+          <span class="t">Empower · Educate · Advocate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">5 000+</div>
+      <div class="stat-label">Women &amp; Girls<br>Reached Annually</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Core Pillars of<br>Transformation</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Active Community<br>Programmes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Vision: Equal Rights<br>for Every Woman</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-image-col">
+      <img class="about-main-img" src="WhatsApp Image 2026-11-10 at 17.09.12.jpeg" alt="Women community">
+      <div class="about-accent">
+        <img src="WhatsApp Image 2026-11-10 at 18.55.55.jpeg" alt="Coding programme">
+      </div>
+    </div>
+    <div class="about-text-col">
+      <div class="section-label">About Us</div>
+      <h2>Who We <span class="purple">Are</span></h2>
+      <div class="section-divider"></div>
+      <p style="font-size:15px;color:var(--grey-mid);line-height:1.8;margin-bottom:24px;">Womenspace Foundation is a community-based organisation rooted in KwaZulu-Natal and the Eastern Cape, dedicated to building a society where every woman and girl can live with dignity, purpose and opportunity.</p>
+      <div class="about-cards">
+        <div class="about-card">
+          <span class="ic">🌟</span>
+          <h3>Our Vision</h3>
+          <p>A society where women and girls enjoy equal rights, economic opportunities and meaningful participation in decision-making.</p>
+        </div>
+        <div class="about-card">
+          <span class="ic">💜</span>
+          <h3>Our Mission</h3>
+          <p>To empower, educate and advocate for women and girls through Legal Education, Tech and Economic Development.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ── -->
+<section id="values">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="centered">
+      <div class="section-label">What Guides Us</div>
+      <h2>Our <span class="purple">Values</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><div class="num">1</div><h4>Ubuntu</h4><p>We are a people-centred organisation. We respect the dignity of every person we serve and work alongside.</p></div>
+      <div class="value-card"><div class="num">2</div><h4>Integrity</h4><p>We commit ourselves to the highest standards of personal honesty and exemplary moral character in all we do.</p></div>
+      <div class="value-card"><div class="num">3</div><h4>Social Justice</h4><p>We are dedicated to the realisation of a socially just, democratic society that promotes equality for all.</p></div>
+      <div class="value-card"><div class="num">4</div><h4>Collaborative Leadership</h4><p>Everyone's voice, opinions and effort matters. We lead together with shared purpose and collective strength.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMMES ── -->
+<section id="programs">
+  <div style="max-width:1100px;margin:0 auto 48px;">
+    <div class="centered">
+      <div class="section-label">Three Pillars</div>
+      <h2>What We <span class="purple">Do</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Our work is built on three interconnected pillars — each one essential to creating lasting change for women and girls.</p>
+    </div>
+  </div>
+
+  <!-- PILLAR 1: EMPOWERMENT -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num">1</div>
+      <div class="pillar-title"><div class="label">Pillar One</div><h3>Empowerment</h3></div>
+    </div>
+    <p class="pillar-desc">Economic independence, entrepreneurship and employment opportunities for women and girls.</p>
+    <div class="programs-grid">
+
+      <div class="program-card">
+        <div class="program-photo summit">
+          <img src="WhatsApp Image 2026-11-10 at 17.09.12.jpeg" alt="Womenspace Annual Summit">
+        </div>
+        <div class="program-body">
+          <div class="ptag">Empowerment</div>
+          <h4>Womenspace Annual Summit</h4>
+          <div class="program-desc">
+            <p>The Womenspace Annual Summit brings together women leaders, advocates, community members and stakeholders to celebrate progress, share knowledge and chart a path forward for gender equality and women's economic empowerment in South Africa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-photo">
+          <img src="WhatsApp Image 2026-11-12 at 13.09.03.jpeg" alt="Job Readiness Training">
+        </div>
+        <div class="program-body">
+          <div class="ptag">Empowerment</div>
+          <h4>Job Readiness Training</h4>
+          <div class="program-desc">
+            <p>The Job Readiness Programme is an initiative designed to equip young people, women and unemployed individuals with the practical skills, knowledge and confidence needed to enter the employment market and secure sustainable employment, particularly those from disadvantaged and rural communities.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="pillar-divider" style="margin:60px auto;">
+
+  <!-- PILLAR 2: EDUCATION -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num">2</div>
+      <div class="pillar-title"><div class="label">Pillar Two</div><h3>Education</h3></div>
+    </div>
+    <p class="pillar-desc">Legal awareness and skills development to equip women and girls with knowledge and tools for a better future.</p>
+    <div class="programs-grid" style="max-width:500px;">
+      <div class="program-card">
+        <div class="program-photo">
+          <img src="WhatsApp Image 2026-11-10 at 18.55.55.jpeg" alt="Coding Programme">
+        </div>
+        <div class="program-body">
+          <div class="ptag">Education</div>
+          <h4>Coding Programme</h4>
+          <div class="program-desc">
+            <p>We recognise that technology and digital literacy are becoming increasingly important in education, employment, entrepreneurship and economic participation. However, many young people in rural communities face significant barriers due to limited resources and inadequate digital infrastructure.</p>
+            <div class="collapsible" id="codingMore">
+              <p>Introducing coding programmes in KwaNzimakwe is a meaningful step towards bridging this digital divide. Such an initiative provides young people, particularly girls and young women, with an opportunity to acquire practical digital skills, develop problem-solving and critical-thinking abilities and explore career opportunities in the growing technology sector.</p>
+              <p>We believe that investing in rural communities through digital education is not merely an investment in technology but an investment in people, equality and sustainable development.</p>
+            </div>
+            <button class="read-more-btn" onclick="toggleReadMore('codingMore',this)">Read more ▾</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="pillar-divider" style="margin:60px auto;">
+
+  <!-- PILLAR 3: ADVOCATE -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num">3</div>
+      <div class="pillar-title"><div class="label">Pillar Three</div><h3>Advocate</h3></div>
+    </div>
+    <p class="pillar-desc">Gender equity, social justice and the protection of women's and girls' rights in every community we serve.</p>
+    <div class="programs-grid" style="max-width:500px;">
+      <div class="program-card">
+        <div class="program-photo">
+          <img src="WhatsApp Image 2026-11-12 at 13.09.01.jpeg" alt="Menstrual Health Campaign">
+        </div>
+        <div class="program-body">
+          <div class="ptag">Advocate</div>
+          <h4>Menstrual Health Campaign</h4>
+          <div class="program-desc">
+            <p>Period poverty in South Africa is a severe crisis — an estimated 30%–35% of female students miss school up to 60 days annually due to inability to afford sanitary products. As Womenspace South Africa, our mission is to ensure <strong>FREE ACCESS to Menstrual Health Care.</strong></p>
+            <div class="collapsible" id="menstrualMore">
+              <div class="law-block">
+                <span class="law-title">Constitutional Foundation</span>
+                <b>Section 1</b> — South Africa is founded on the values of human dignity, the achievement of equality and the advancement of human rights and freedoms.<br><br>
+                <b>Section 9</b> — Everyone is equal before the law and has the right to equal protection and benefit of the law.<br><br>
+                <b>Section 10</b> — Everyone has inherent dignity and the right to have their dignity respected and protected.<br><br>
+                <b>Sections 27(1)(a) &amp; (c)</b> — Everyone has the right to have access to (a) health care services, including reproductive health care and (c) social security, including appropriate social assistance for those unable to support themselves and their dependants.
+              </div>
+            </div>
+            <button class="read-more-btn" onclick="toggleReadMore('menstrualMore',this)">Read more ▾</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div style="max-width:1100px;margin:0 auto 36px;">
+    <div class="centered">
+      <div class="section-label">In Action</div>
+      <h2>Our <span class="purple">Gallery</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Moments from our programmes, campaigns and community engagements across Gqeberha and beyond.</p>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item summit"><img src="WhatsApp Image 2026-11-10 at 17.08.54.jpeg" alt="Annual Summit"></div>
+    <div class="gallery-item summit"><img src="WhatsApp Image 2026-11-10 at 17.09.12.jpeg" alt="Annual Summit"></div>
+    <div class="gallery-item"><img src="WhatsApp Image 2026-11-10 at 18.55.55.jpeg" alt="Coding"></div>
+    <div class="gallery-item"><img src="WhatsApp Image 2026-11-12 at 13.09.01.jpeg" alt="Menstrual Health Campaign"></div>
+    <div class="gallery-item"><img src="WhatsApp Image 2026-11-12 at 17.26.06.jpeg" alt="Girl-Coding Programme"></div>
+    <div class="gallery-item"><img src="WhatsApp Image 2026-11-12 at 13.09.03.jpeg" alt="Job Readiness"></div>
+  </div>
+</section>
+
+<!-- ── GET INVOLVED ── -->
+<section id="getinvolved">
+  <div class="getinvolved-bg">
+    <div class="getinvolved-inner">
+      <div class="centered">
+        <div class="section-label">Join Us</div>
+        <h2>Get <span class="purple">Involved</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-lead" style="color:rgba(255,255,255,0.75);">There are many ways to support our work and stand alongside women and girls in our communities.</p>
+      </div>
+      <div class="involve-grid">
+        <div class="involve-card">
+          <span class="ic-icon">🤝</span>
+          <h4>Volunteer</h4>
+          <p>Offer your time, skills and energy to our programmes. Every hour you give makes a meaningful difference in someone's life.</p>
+          <a href="mailto:info@womenspacesa.co.za?subject=Volunteer Enquiry" class="involve-cta">Get in Touch →</a>
+        </div>
+        <div class="involve-card">
+          <span class="ic-icon">🤲</span>
+          <h4>Donate</h4>
+          <p>Your contribution directly funds education, skills training and advocacy initiatives for women and girls in Gqeberha and beyond.</p>
+          <a href="mailto:info@womenspacesa.co.za?subject=Donation Enquiry" class="involve-cta">Donate Now →</a>
+        </div>
+        <div class="involve-card">
+          <span class="ic-icon">🌐</span>
+          <h4>Partner With Us</h4>
+          <p>We welcome organisations, corporates and community leaders who share our vision of an equitable and just society.</p>
+          <a href="mailto:info@womenspacesa.co.za?subject=Partnership Enquiry" class="involve-cta">Partner With Us →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section id="partners">
+  <div style="max-width:1100px;margin:0 auto 36px;">
+    <div class="centered">
+      <div class="section-label">Our Supporters</div>
+      <h2>Partners &amp; <span class="purple">Sponsors</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">We are grateful to the organisations and individuals who support our mission.</p>
+    </div>
+  </div>
+  <div class="partners-row">
+    <div class="partner-card" style="padding:18px 32px;">
+      <img src="SPAR-Logo.png" alt="SPAR South Africa" style="height:52px;width:auto;object-fit:contain;filter:none;">
+    </div>
+    <div class="partner-card" style="border:2px dashed var(--grey-light);background:transparent;">
+      <span style="color:var(--grey-mid);font-size:13px;font-weight:500;">Your Organisation</span>
+    </div>
+    <div class="partner-card" style="border:2px dashed var(--grey-light);background:transparent;">
+      <span style="color:var(--grey-mid);font-size:13px;font-weight:500;">Your Organisation</span>
+    </div>
+  </div>
+  <div class="partner-become">
+    <p>Interested in supporting Womenspace Foundation? We'd love to hear from you.</p>
+    <a href="mailto:info@womenspacesa.co.za?subject=Partnership Enquiry" class="btn-purple">Become a Partner</a>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section id="team">
+  <div style="max-width:1100px;margin:0 auto 36px;">
+    <div class="centered">
+      <div class="section-label">The People Behind Our Work</div>
+      <h2>Our <span class="purple">Team</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Dedicated individuals committed to building a more equal and just society for women and girls.</p>
+    </div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="IMG_1822.jpg" alt="Wendy Dlezi"
+             onerror="this.style.display='none';this.parentElement.innerHTML='👩🏾'">
+      </div>
+      <div class="team-body">
+        <h4>Wendy Dlezi</h4>
+        <span class="team-role">Founder &amp; Executive Director</span>
+        <p>Passionate advocate for women's socioeconomic rights and community-driven transformation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div style="max-width:1100px;margin:0 auto 36px;">
+    <div class="section-label">Reach Out</div>
+    <h2>Contact <span class="purple">Us</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text"><strong>Phone</strong>067 271 5591 — Wendy Dlezi</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><strong>Main Office</strong>6 Bird Street, Central, Gqeberha, 6000</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><strong>Second Office</strong>03 Daley Street, Port Shepstone, KwaZulu-Natal</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text"><strong>Email</strong>info@womenspacesa.co.za</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📱</div>
+        <div class="ci-text"><strong>Social Media</strong>Follow us for updates, stories and events</div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.facebook.com/share/1DwsJrWEJN/" target="_blank" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="flex-shrink:0"><path fill="#1877F2" d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073C0 18.062 4.388 23.027 10.125 23.927v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/womenspace_sa" target="_blank" class="social-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="flex-shrink:0">
+            <defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs>
+            <path fill="url(#ig)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name" required></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required></div>
+        <div class="form-group">
+          <label>I'm interested in</label>
+          <select>
+            <option value="">Select an option</option>
+            <option>Volunteering</option>
+            <option>Donating</option>
+            <option>Partnership / Sponsorship</option>
+            <option>Programme Information</option>
+            <option>Media / Press</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us how you'd like to get involved…"></textarea></div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div id="formSuccess">✅ Thank you! We'll be in touch soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">Womenspace Foundation</div>
+      <div class="logo-tag">Advocating for Women's Socioeconomic Rights</div>
+      <p>A society where women and girls enjoy equal rights, economic opportunities and meaningful participation in decision-making.</p>
+      <div class="footer-motto">
+        <span>Empower</span><span>Educate</span><span>Advocate</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <a href="#about">About Us</a>
+      <a href="#values">Our Values</a>
+      <a href="#programs">Our Work</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="https://www.facebook.com/share/1DwsJrWEJN/" target="_blank" style="display:flex;align-items:center;gap:7px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14"><path fill="#fff" d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073C0 18.062 4.388 23.027 10.125 23.927v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.instagram.com/womenspace_sa" target="_blank" style="display:flex;align-items:center;gap:7px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14"><path fill="#fff" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="mailto:info@womenspacesa.co.za">info@womenspacesa.co.za</a>
+      <span style="font-size:13px;color:rgba(255,255,255,0.7);">Gqeberha &amp; Port Shepstone, KZN</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Womenspace Foundation. All rights reserved. <span style="opacity:.5;">· NPO: [Registration #]</span></span>
+    <span>Built with purpose · Gqeberha &amp; KwaZulu-Natal, South Africa</span>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT BUTTON ── -->
+<a href="https://wa.me/27672715591" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Mobile nav
+  function toggleMenu(){
+    const btn=document.getElementById('hamburgerBtn');
+    const menu=document.getElementById('mobileMenu');
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  }
+  function closeMenu(){
+    document.getElementById('hamburgerBtn').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Read more toggle
+  function toggleReadMore(id, btn){
+    const el=document.getElementById(id);
+    const open=el.classList.toggle('open');
+    btn.textContent=open?'Read less ▴':'Read more ▾';
+  }
+
+  // Active nav highlight on scroll
+  const sections=document.querySelectorAll('section[id]');
+  const navLinks=document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll',()=>{
+    let current='';
+    sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id;});
+    navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--purple)':'';});
+  });
+
+  // Contact form — saves to localStorage
+  function submitForm(e){
+    e.preventDefault();
+    const inputs=document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
+    const entry={date:new Date().toISOString(),firstName:inputs[0].value,lastName:inputs[1].value,email:inputs[2].value,interest:inputs[3].value,message:inputs[4].value};
+    const all=JSON.parse(localStorage.getItem('ws_enquiries')||'[]');
+    all.push(entry);
+    localStorage.setItem('ws_enquiries',JSON.stringify(all));
+    document.getElementById('contactForm').reset();
+    const s=document.getElementById('formSuccess');
+    s.style.display='block';
+    setTimeout(()=>s.style.display='none',5000);
+  }
+</script>
+</body>
+</html>
